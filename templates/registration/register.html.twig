@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block title %}Inscription | StageConnect{% endblock %}
+{% block body %}
+    <div class="card auth-card">
+        <div class="card-header"><h1>Créer un compte</h1></div>
+        <div class="card-body">
+            {{ form_start(registrationForm) }}
+            <p class="required-note">Les champs marqués d'un <span class="text-danger">*</span> sont obligatoires.</p>
+            <div class="form-row">
+                <div class="col-md-6">{{ form_row(registrationForm.nom) }}</div>
+                <div class="col-md-6">{{ form_row(registrationForm.prenom) }}</div>
+            </div>
+            {{ form_row(registrationForm.email) }}
+            {{ form_row(registrationForm.telephone) }}
+            <div class="form-row">
+                <div class="col-md-6">{{ form_row(registrationForm.plainPassword.first) }}</div>
+                <div class="col-md-6">{{ form_row(registrationForm.plainPassword.second) }}</div>
+            </div>
+            {{ form_row(registrationForm.agreeTerms) }}
+            <button type="submit" class="btn btn-primary btn-block btn-lg mt-3">S'inscrire</button>
+            {{ form_end(registrationForm) }}
+            <p class="text-center mt-3 mb-0">Déjà inscrit ? <a href="{{ path('app_login') }}">Se connecter</a></p>
+        </div>
+    </div>
+{% endblock %}
