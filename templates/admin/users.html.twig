@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+{% block title %}Utilisateurs{% endblock %}
+{% block body %}
+    <h1 class="h3 mb-3">Gestion des utilisateurs</h1>
+
+    <form method="get" class="form-inline mb-3">
+        <input
+            type="search"
+            name="q"
+            value="{{ q }}"
+            class="form-control mr-2"
+            style="min-width: 340px; max-width: 100%"
+            placeholder="Rechercher par nom, prénom ou e-mail"
+            aria-label="Rechercher un utilisateur"
+        >
+        <button class="btn btn-primary">Rechercher</button>
+    </form>
+
+    <table class="table table-striped">
+        <thead><tr><th>Id</th><th>Nom</th><th>E-mail</th><th>Rôles</th><th>Statut</th><th>Inscrit le</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.prenom }} {{ user.nom }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{% for role in user.roles %}{% if role == 'ROLE_ADMIN' %}Administrateur {% elseif role == 'ROLE_USER' %}Candidat {% endif %}{% endfor %}</td>
+                    <td>{% if user.estActif %}<span class="badge badge-success">Actif</span>{% else %}<span class="badge badge-danger">Bloqué</span>{% endif %}</td>
+                    <td>{{ user.dateInscription|date('d/m/Y') }}</td>
+                    <td>
+                        <a href="{{ path('admin_edit_user', {id: user.id}) }}" class="btn btn-sm btn-dark">Modifier</a>
+                        <form method="post" action="{{ path('admin_toggle_user', {id: user.id}) }}" class="d-inline">
+                            <input type="hidden" name="_token" value="{{ csrf_token('toggle' ~ user.id) }}">
+                            <button class="btn btn-sm btn-warning">{{ user.estActif ? 'Bloquer' : 'Débloquer' }}</button>
+                        </form>
+                        <form
+                            method="post"
+                            action="{{ path('admin_delete_user', {id: user.id}) }}"
+                            class="d-inline"
+                            onsubmit="return confirm('Supprimer cet utilisateur ?');"
+                        >
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ user.id) }}">
+                            <button class="btn btn-sm btn-danger">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7" class="text-center">Aucun utilisateur.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

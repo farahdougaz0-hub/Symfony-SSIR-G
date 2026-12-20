@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+{% block title %}Accueil | StageConnect{% endblock %}
+{% block body %}
+    <section class="hero mb-5">
+        <h1>Trouvez le stage ou l'emploi qui vous ressemble</h1>
+        <p class="mb-4">StageConnect réunit entreprises et candidats sur une seule plateforme, simple et sécurisée.</p>
+        {% if app.user %}
+            <a href="{{ path('app_profile') }}" class="btn btn-light btn-lg text-dark">Mon profil</a>
+        {% else %}
+            <a href="{{ path('app_register') }}" class="btn btn-light btn-lg mr-2" style="color:#c2335f">Créer un compte</a>
+            <a href="{{ path('app_login') }}" class="btn btn-outline-light btn-lg" style="border-radius:10px">Se connecter</a>
+        {% endif %}
+    </section>
+
+    <div class="row mb-5">
+        <div class="col-md-4 mb-3">
+            <div class="card feature-card text-center p-4">
+                <div class="feature-icon">🔎</div>
+                <h5 class="mt-2">Recherchez</h5>
+                <p class="text-muted mb-0">Filtrez les offres par mot-clé, type de contrat, ville ou compétence.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card feature-card text-center p-4">
+                <div class="feature-icon">📄</div>
+                <h5 class="mt-2">Postulez</h5>
+                <p class="text-muted mb-0">Envoyez votre lettre de motivation et votre CV en PDF en quelques clics.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card feature-card text-center p-4">
+                <div class="feature-icon">📅</div>
+                <h5 class="mt-2">Suivez</h5>
+                <p class="text-muted mb-0">Consultez le statut de vos candidatures et vos entretiens planifiés.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="h4 text-center mb-4">Comment ça marche ?</h2>
+    <div class="row text-center mb-4">
+        <div class="col-md-4 mb-3"><span class="step-number">1</span><p>Créez votre compte</p></div>
+        <div class="col-md-4 mb-3"><span class="step-number">2</span><p>Choisissez une offre et postulez</p></div>
+        <div class="col-md-4 mb-3"><span class="step-number">3</span><p>Passez votre entretien</p></div>
+    </div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+{% block title %}Tableau de bord{% endblock %}
+{% block body %}
+    <h1 class="h3 mb-3">Tableau de bord</h1>
+    {% set cartes = [
+    {n: nbUsers, t: 'Utilisateurs', c: 'info', i: 'fa-users', r: 'admin_users_list'},
+    {n: nbEntreprises, t: 'Entreprises', c: 'success', i: 'fa-building', r: 'app_entreprise_index'},
+    {n: nbCategories, t: 'Catégories', c: 'warning', i: 'fa-tags', r: 'app_categorie_index'},
+    {n: nbCompetences, t: 'Compétences', c: 'danger', i: 'fa-cogs', r: 'app_competence_index'}
+] %}
+    <div class="row">
+        {% for c in cartes %}
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-{{ c.c }}">
+                    <div class="inner"><h3>{{ c.n }}</h3><p>{{ c.t }}</p></div>
+                    <div class="icon"><i class="fas {{ c.i }}"></i></div>
+                    <a href="{{ path(c.r) }}" class="small-box-footer">Gérer <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {# PARTIE 2 : ajouter les cartes Offres + graphiques ; PARTIE 3 : Candidatures #}
+{% endblock %}

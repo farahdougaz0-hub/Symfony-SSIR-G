@@ -1,0 +1,2 @@
+{# /admin/* => layout AdminLTE ; le reste => layout Bootstrap. Les templates des TP (make:crud) restent inchangés. #}
+{% extends app.request.pathInfo starts with '/admin' ? 'layout/admin.html.twig' : 'layout/front.html.twig' %}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <title>Erreur {{ status_code }}</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    </head>
+    <body class="text-center" style="padding-top:15vh">
+        <h1 class="display-1">{{ status_code }}</h1>
+        <p class="lead">
+            {% if status_code == 403 %}Accès refusé : vous n'avez pas les droits nécessaires.
+            {% elseif status_code == 404 %}Page introuvable.
+            {% else %}Une erreur est survenue. Réessayez plus tard.{% endif %}
+        </p>
+        <a href="/" class="btn btn-primary">Retour à l'accueil</a>
+    </body>
+</html>
